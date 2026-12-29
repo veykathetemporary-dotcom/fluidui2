@@ -23,6 +23,9 @@ class PlasmaSnowView(context: Context) : View(context), Choreographer.FrameCallb
     private val flakes = MutableList(34) { createFlake(true) }
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var previous = 0L
+    private var intensity = .7f
+
+    fun setIntensity(value: Float) { intensity = value.coerceIn(0f, 1f); invalidate() }
     private var running = false
 
     private fun createFlake(randomY: Boolean): Flake = Flake(
@@ -76,7 +79,7 @@ class PlasmaSnowView(context: Context) : View(context), Choreographer.FrameCallb
             val radius = (2.1f + f.z * 3.2f) * resources.displayMetrics.density
             val cx = f.x * w
             val cy = f.y * h
-            val alpha = (90 + f.z * 150).toInt().coerceIn(0, 235)
+            val alpha = ((90 + f.z * 150) * intensity).toInt().coerceIn(0, 235)
             paint.color = Color.argb(alpha, 177, 239, 255)
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = (0.7f + f.z) * resources.displayMetrics.density
