@@ -138,7 +138,7 @@ object FluidVolumeOverlay {
         // Recreate sliders so the values always reflect the system audio controller.
         val ctx = panel?.context ?: return
         val old = panel
-        val parent = old.parent as? WindowManager ?: return
+        val parent = windowManager ?: return
         try { parent.removeView(old) } catch (_: Throwable) {}
         panel = buildPanel(ctx, audio)
         val params = WindowManager.LayoutParams(
