@@ -27,9 +27,7 @@ class FluidEntry : IXposedHookLoadPackage {
                 XposedBridge.hookAllMethods(target, "showH", object : XC_MethodHook() {
                     override fun beforeHookedMethod(param: MethodHookParam) {
                         try {
-                            val context = XposedHelpers.getObjectField(param.thisObject, "mContext") as? android.content.Context
-                                ?: de.robv.android.xposed.AndroidAppHelper.currentApplication()
-                                ?: return
+                            val context = XposedHelpers.getObjectField(param.thisObject, "mContext") as? android.content.Context ?: return
                             if (FluidVolumeOverlay.show(context)) {
                                 // Only consume Samsung/AOSP's panel after our replacement is visible.
                                 param.result = null
