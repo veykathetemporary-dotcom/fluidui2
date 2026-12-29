@@ -25,6 +25,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.fluidui2.ui.PlasmaSnowView
 
 private val Night = Color(0xFF071525)
 private val Ice = Color(0xFFEAF7FF)
@@ -52,6 +54,7 @@ private fun FluidApp() {
  var particles by remember { mutableFloatStateOf(prefs.getFloat("particles", .7f)) }
  var christmas by remember { mutableStateOf(prefs.getBoolean("christmas", true)) }
  Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Night, Color(0xFF102D43), Night)))) {
+  if (snow) AndroidView(factory = { PlasmaSnowView(it) }, update = { it.setIntensity(particles) }, modifier = Modifier.fillMaxSize())
   Column(Modifier.fillMaxSize().padding(horizontal=20.dp)) {
    Spacer(Modifier.height(24.dp))
    Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically) {
@@ -138,13 +141,13 @@ private fun FluidApp() {
     Text("APPEARANCE",color=Gold,fontSize=10.sp,letterSpacing=2.sp,fontWeight=FontWeight.Bold)
     SettingSwitch("Christmas theme","Winter color palette and details",christmas,onChristmas)
     SettingSwitch("Snowflake effects","Particle effects when supported",snow,onSnow)
-    SettingSwitch("Animations","Motion and transition effects",animations,onAnimations)
+    SettingSwitch("Animations","Preference saved · animation hooks not connected yet",animations,onAnimations)
    } }
    item { FrostCard {
     Text("EFFECTS",color=Gold,fontSize=10.sp,letterSpacing=2.sp,fontWeight=FontWeight.Bold)
-    Text("Blur intensity · "+blur.toInt()+"%",color=Ice,fontSize=13.sp); Slider(value=blur,onValueChange=onBlur,valueRange=0f..100f)
-    Text("Particle intensity · "+(particles*100).toInt()+"%",color=Ice,fontSize=13.sp); Slider(value=particles,onValueChange=onParticles,valueRange=0f..1f)
-    Text("Preferences save on this device. Effects apply as their modules become available.",color=Muted,fontSize=11.sp)
+    Text("Blur preference · "+blur.toInt()+"% (visual blur integration pending)",color=Ice,fontSize=13.sp); Slider(value=blur,onValueChange=onBlur,valueRange=0f..100f)
+    Text("Snow particle intensity · "+(particles*100).toInt()+"%",color=Ice,fontSize=13.sp); Slider(value=particles,onValueChange=onParticles,valueRange=0f..1f)
+    Text("Snow intensity applies to the live renderer. Blur and general animation preferences are saved but not yet connected to visual effects.",color=Muted,fontSize=11.sp)
    } }
    item { FrostCard {
     Text("SYSTEM INTEGRATION",color=Gold,fontSize=10.sp,letterSpacing=2.sp,fontWeight=FontWeight.Bold); Spacer(Modifier.height(8.dp))
