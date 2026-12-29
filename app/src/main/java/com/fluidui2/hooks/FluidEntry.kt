@@ -23,6 +23,7 @@ class FluidEntry : IXposedHookLoadPackage {
         for (name in candidates) {
             try {
                 val target = XposedHelpers.findClassIfExists(name, lpparam.classLoader) ?: continue
+                if (target.declaredMethods.none { it.name == "showH" }) continue
                 XposedBridge.hookAllMethods(target, "showH", object : XC_MethodHook() {
                     override fun beforeHookedMethod(param: MethodHookParam) {
                         try {
